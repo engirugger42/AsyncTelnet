@@ -1,5 +1,10 @@
 #include "AsyncTelnet.h"
 
+#if HANDLE_INCOMMING_DATA
+char buffer[128] = {0};
+uint16_t buf_ptr = 0;
+#endif
+
 bool AsyncTelnet::begin(bool checkConnection)
 {
 	if (checkConnection && WiFi.status() != WL_CONNECTED)

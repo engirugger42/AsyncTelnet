@@ -40,6 +40,20 @@ void onTelnetData(const char* data) {
 #endif
 ```
 
+### 3. (Optional) Define HANDLE_INCOMMING_DATA
+## If using Arduino Idea
+Add built_opt.h with the following:
+```cpp
+-DHANDLE_INCOMMING_DATA=1
+```
+
+## If not, modify the header file
+```cpp
+#ifndef HANDLE_INCOMMING_DATA
+#define HANDLE_INCOMMING_DATA true      // <-- Change this from false
+#endif
+```
+
 ### 3. Setup
 Start the server in your setup() function.
 ```cpp
